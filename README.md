@@ -1,7 +1,12 @@
-# Act 4 — Multi-Variant Text Analysis and Generation (BERT, GPT, and GANs)
+# Financial Sentiment NLP Benchmark: BERT vs. GPT vs. Text-GAN
 
-**Course:** Data Science 4
-**Group 9:** Ira Louise Bayogos · Louis Patrick Jaso · Patrick Lawrence Molina
+**Authors:** Louis Patrick Jaso · Ira Louise Bayogos · Patrick Lawrence Molina
+**Context:** Data Science 4 project, Mapúa University (Group 9)
+
+**Key results (held-out test set, Financial PhraseBank):**
+- **BERT** (`bert-base-uncased`, 109M params): **0.838 macro-F1**, 85.2% accuracy on 3-class financial sentiment
+- **GPT** (`distilgpt2`): perplexity **133.0 → 28.3** (4.7x lower) after fine-tuning on financial text
+- **Text-GAN** (custom CNN-GRU): discriminator dominance by epoch 4 (99.99% D accuracy, BLEU-2 0.09), documented as a failure mode
 
 This repository contains the complete implementation, training history, and evaluation of three distinct NLP model variants — BERT (discriminative classification), GPT (generative language modeling), and a custom Text-GAN (adversarial generation) — trained and compared on a shared financial-news sentiment corpus.
 
@@ -16,7 +21,7 @@ This repository contains the complete implementation, training history, and eval
 
 **Description:** 4,846 English-language sentences extracted from financial news, labeled by 5–8 finance domain experts into three sentiment classes: Negative, Neutral, Positive. We use the pre-split `train` (3,100) / `validation` (776) / `test` (970) partitions provided by this Hugging Face mirror, since the original `financial_phrasebank` repository relies on a deprecated dataset loading script that is no longer supported by current versions of the `datasets` library.
 
-The training split was further balanced via random oversampling (minority-class duplication with replacement) to correct for class imbalance prior to BERT fine-tuning; validation and test splits were left at their original, real-world class distribution. Full preprocessing code is in `notebooks/Act4_Group9_BayogosMolinaJaso.ipynb`, Part 0.
+The training split was further balanced via random oversampling (minority-class duplication with replacement) to correct for class imbalance prior to BERT fine-tuning; validation and test splits were left at their original, real-world class distribution. Full preprocessing code is in `Notebooks/Act4_Group9_BayogosMolinaJaso.ipynb`, Part 0.
 
 ---
 
@@ -26,21 +31,21 @@ The training split was further balanced via random oversampling (minority-class 
 .
 ├── README.md                                  <- this file
 ├── ANALYTICAL_DISCUSSION.md                   <- written analysis (tokenization + metric tradeoffs)
-├── notebooks/
+├── Notebooks/
 │   └── Act4_Group9_BayogosMolinaJaso.ipynb    <- main consolidated notebook (all 3 variants)
-├── results/
-   ├── bert/
+├── Results/
+   ├── Bert/
    │   ├── bert_results.json                  <- final test metrics
    │   ├── bert_test_predictions.csv          <- per-sentence predictions
    │   └── confusion_matrix.png
-   ├── gpt/
+   ├── GPT/
    │   ├── gpt_results.json                   <- baseline/final perplexity
    │   └── gpt_generations.csv                <- sample generations
-   ├── gan/
+   ├── GAN/
    │   ├── gan_results.json                   <- BLEU scores, discriminator accuracy
    │   ├── gan_samples.csv                    <- generated synthetic sentences
    │   └── gan_training_history.csv           <- per-epoch G/D loss and accuracy
-   └── comparison/
+   └── Comparison/
        ├── comparison_table.csv               <- cross-model metric summary
        ├── master_summary.json                <- consolidated results bundle
        ├── analysis.txt                       <- generated comparative analysis
@@ -66,13 +71,13 @@ The training split was further balanced via random oversampling (minority-class 
 | **GPT** | N/A (Generative Task) | Perplexity: 28.32 (from baseline 133.00) | ~40 sec | 4.70x perplexity reduction; mild overfitting after epoch 4; hallucinates specific entities. |
 | **Text-GAN** | Discriminator Accuracy: 0.9999 | BLEU-2: 0.0900 · BLEU-4: 0.0023 | ~4–5 sec | Discriminator dominance from epoch 4; mode collapse; documented small-corpus GAN failure mode. |
 
-Full per-class breakdowns, training curves, and qualitative samples are in the main notebook and `results/` folder.
+Full per-class breakdowns, training curves, and qualitative samples are in the main notebook and `Results/` folder.
 
 ---
 
 ## 5. How to Reproduce
 
-1. Open `notebooks/Act4_Group9_BayogosMolinaJaso.ipynb` in Google Colab.
+1. Open `Notebooks/Act4_Group9_BayogosMolinaJaso.ipynb` in Google Colab.
 2. Set the runtime to T4 GPU (`Runtime → Change runtime type → T4 GPU`).
 3. Run all cells top to bottom (`Runtime → Run all`).
 4. All three model variants, their evaluations, and the cross-model comparison will execute in sequence within a single notebook.
